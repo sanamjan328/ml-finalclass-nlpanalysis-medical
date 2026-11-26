@@ -1,0 +1,38 @@
+# View A / B / C. Ranges and min_df are frozen from the EDA notebook.
+# Fit vocabulary, IDF, and BPE merges on the training fold only.
+
+preprocess:
+  lowercase: true
+  unicode_form: NFKC
+  remove_stopwords: false
+  stem: false
+
+min_df: 5
+sublinear_tf: true
+
+views:
+  A:
+    name: char
+    analyzer: char_wb
+    ngram_range: [2, 5]
+  B:
+    name: bpe
+    merges: 8000
+    ngram_range: [1, 3]
+  C:
+    name: char_bpe
+    union: [A, B]
+
+# H1a: concatenated view beats the better single view by at least 1 percentage point.
+# H1b: character view recalls Add typo and Change to homophone better than BPE.
+hypotheses:
+  h1a_gain_pp: 1.0
+  h1b_types:
+    - "Add typo"
+    - "Change to homophone"
+
+evaluation:
+  n_splits: 5
+  bootstrap_resamples: 2000
+  fast_bootstrap_resamples: 200
+  confidence: 0.95

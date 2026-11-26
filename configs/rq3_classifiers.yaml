@@ -1,0 +1,73 @@
+# Optuna spaces. LightGBM is fit on χ²-filtered features only, never the full vocabulary.
+# Ranges are starting values for the pilot. Freeze them before the paper runs.
+
+optuna:
+  n_trials: 40
+  fast_n_trials: 5
+  direction: maximize
+  metric: macro_f1
+
+tolerance_pp: 1.0
+
+classifiers:
+  linear_svc:
+    class_weight: balanced
+    calibrate_when_scores_needed: true
+    calibration: sigmoid
+    search:
+      C:
+        type: loguniform
+        low: 0.001
+        high: 10.0
+  logistic_l1:
+    penalty: l1
+    solver: saga
+    class_weight: balanced
+    search:
+      C:
+        type: loguniform
+        low: 0.001
+        high: 10.0
+  logistic_l2:
+    penalty: l2
+    solver: saga
+    class_weight: balanced
+    search:
+      C:
+        type: loguniform
+        low: 0.001
+        high: 10.0
+  complement_nb:
+    search:
+      alpha:
+        type: loguniform
+        low: 0.001
+        high: 10.0
+  lgbm:
+    class_weight: balanced
+    full_vocabulary: false
+    search:
+      num_leaves:
+        type: int
+        low: 15
+        high: 63
+      min_child_samples:
+        type: int
+        low: 50
+        high: 500
+      colsample_bytree:
+        type: float
+        low: 0.3
+        high: 0.9
+      learning_rate:
+        type: loguniform
+        low: 0.01
+        high: 0.2
+      n_estimators:
+        type: int
+        low: 100
+        high: 400
+
+references:
+  - majority
+  - surface_cues

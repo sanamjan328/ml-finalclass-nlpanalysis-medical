@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.egg-info/
+dist/
+build/
+
+# PhysioNet credentialed data. Never commit or redistribute.
+rexerr-v1-dataset/
+
+# Generated matrices and cleaned tables.
+data/raw/
+data/interim/*
+data/processed/*
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Per-run JSON and caches. Summaries under reports/ stay tracked.
+results/**
+!results/**/.gitkeep
+!results/**/summary.*

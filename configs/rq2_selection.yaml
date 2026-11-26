@@ -1,0 +1,46 @@
+# χ² filter, then BPSO / binary GWO / random search under one budget.
+# A mask larger than 10% of k is infeasible (fitness = 2) and is a search failure.
+
+chi2:
+  k_values: [2000, 5000]
+
+fitness:
+  macro_f1_weight: 0.99
+  sparsity_weight: 0.01
+  infeasible_value: 2.0
+  max_feature_fraction: 0.10
+  inner_model: linear_svc
+
+initialization:
+  # Each bit starts on with this probability. A plain sigmoid would turn
+  # a zero velocity into 50% and make every mask infeasible.
+  bit_probability: 0.05
+
+transfer:
+  name: shifted_sigmoid
+  # T(v) = sigmoid(v + logit(bit_probability)), so v = 0 maps to the prior.
+  prior: 0.05
+
+budget:
+  n_agents: 20
+  n_iterations: 30
+  # The initial population is iteration 1, so 20 × 30 = 600 evaluations.
+  n_evaluations: 600
+
+runs:
+  n_seeds: 20
+  fast_n_seeds: 2
+
+random_search:
+  bit_probability: 0.05
+  n_masks: 600
+
+baselines:
+  - all_k
+  - chi2
+  - mutual_info
+  - l1_logistic
+
+# H2b: median macro-F1 over 20 runs stays within 1 pp of the all-k baseline.
+tolerance_pp: 1.0
+alpha: 0.05

@@ -1,0 +1,342 @@
+{
+  "modeling_rows": {
+    "Train": 1376739,
+    "Validation": 11091,
+    "Test": 19383
+  },
+  "patients": {
+    "Train": 62139,
+    "Validation": 482,
+    "Test": 289
+  },
+  "sentences_per_patient": {
+    "Train": 22.16,
+    "Validation": 23.01,
+    "Test": 67.07
+  },
+  "omissions": {
+    "Train": 35421,
+    "Validation": 259,
+    "Test": 476
+  },
+  "patient_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "label_share_train": {
+    "Unchanged": 0.5573220486962307,
+    "Erroneous": 0.4286331686688617,
+    "Neutral": 0.014044782634907561
+  },
+  "error_type_counts_train": {
+    "False prediction": 167800,
+    "Add typo": 87858,
+    "Add medical device": 67312,
+    "Change location": 65411,
+    "False negation": 63953,
+    "Change severity": 54507,
+    "Change position of device": 24556,
+    "Change name of device": 22965,
+    "Add repetition": 21338,
+    "Change to homophone": 7784,
+    "Change measurement": 6632
+  },
+  "error_type_weights_train": {
+    "False prediction": 0.32,
+    "Add typo": 0.611,
+    "Add medical device": 0.797,
+    "Change location": 0.82,
+    "False negation": 0.839,
+    "Change severity": 0.984,
+    "Change position of device": 2.185,
+    "Change name of device": 2.336,
+    "Add repetition": 2.514,
+    "Change to homophone": 6.892,
+    "Change measurement": 8.089
+  },
+  "label_weights_train": {
+    "Unchanged": 0.598,
+    "Erroneous": 0.778,
+    "Neutral": 23.734
+  },
+  "length_median": {
+    "Unchanged": {
+      "words": 7.0,
+      "chars": 50.0
+    },
+    "Erroneous": {
+      "words": 8.0,
+      "chars": 52.0
+    },
+    "Neutral": {
+      "words": 15.0,
+      "chars": 98.0
+    }
+  },
+  "edit_distance_median": {
+    "Add typo": 1.0,
+    "Change measurement": 1.0,
+    "Change to homophone": 3.0,
+    "Change location": 4.0,
+    "Change severity": 7.0,
+    "Change name of device": 13.0,
+    "Change position of device": 14.0,
+    "False prediction": 16.0,
+    "False negation": 23.0
+  },
+  "edit_distance_norm_median": {
+    "Add typo": 0.02531645569620253,
+    "Change measurement": 0.017543859649122806,
+    "Change to homophone": 0.03754699248120301,
+    "Change location": 0.05714285714285714,
+    "Change severity": 0.1111111111111111,
+    "Change name of device": 0.16666666666666666,
+    "Change position of device": 0.175,
+    "False prediction": 0.26666666666666666,
+    "False negation": 0.4
+  },
+  "unchanged_but_rewritten_train": 26137,
+  "text_ceiling": {
+    "Train": {
+      "rows": 1376739,
+      "unique_sentences": 715625,
+      "row_share_single_label": 0.6316781902742641,
+      "majority_accuracy": 0.5573220486962307,
+      "majority_macro_f1": 0.238581372924893,
+      "ceiling_accuracy": 0.9520148699208782,
+      "ceiling_macro_f1": 0.9546231662275254
+    },
+    "Test": {
+      "rows": 19383,
+      "unique_sentences": 15453,
+      "row_share_single_label": 0.8739617190321416,
+      "majority_accuracy": 0.556673373574782,
+      "majority_macro_f1": 0.2384029872181531,
+      "ceiling_accuracy": 0.969096631068462,
+      "ceiling_macro_f1": 0.973398126985372
+    }
+  },
+  "repetition_coverage": {
+    "10": 0.05369427320646833,
+    "100": 0.1514637124393222,
+    "1000": 0.2849443503815901,
+    "10000": 0.412750710192709
+  },
+  "clinician_yes": 83,
+  "clinician_no": 17,
+  "word_types_train": 37488,
+  "oov": [
+    {
+      "split": "Validation",
+      "token_oov": 0.001644076545145195,
+      "sentence_oov": 0.015508069605986836
+    },
+    {
+      "split": "Test",
+      "token_oov": 0.0016014128352490422,
+      "sentence_oov": 0.016251354279523293
+    }
+  ],
+  "vocab_curve": [
+    {
+      "view": "Character 2\u20135",
+      "min_df": 2,
+      "features": 25385
+    },
+    {
+      "view": "Character 2\u20135",
+      "min_df": 5,
+      "features": 16945
+    },
+    {
+      "view": "Character 2\u20135",
+      "min_df": 10,
+      "features": 13346
+    },
+    {
+      "view": "Character 2\u20135",
+      "min_df": 20,
+      "features": 10744
+    },
+    {
+      "view": "Character 2\u20135",
+      "min_df": 50,
+      "features": 7652
+    },
+    {
+      "view": "Character 2\u20135",
+      "min_df": 100,
+      "features": 5788
+    },
+    {
+      "view": "Word 1\u20132",
+      "min_df": 2,
+      "features": 19194
+    },
+    {
+      "view": "Word 1\u20132",
+      "min_df": 5,
+      "features": 8635
+    },
+    {
+      "view": "Word 1\u20132",
+      "min_df": 10,
+      "features": 5038
+    },
+    {
+      "view": "Word 1\u20132",
+      "min_df": 20,
+      "features": 3046
+    },
+    {
+      "view": "Word 1\u20132",
+      "min_df": 50,
+      "features": 1559
+    },
+    {
+      "view": "Word 1\u20132",
+      "min_df": 100,
+      "features": 896
+    }
+  ],
+  "top_chi2": {
+    "Add typo": [
+      {
+        "ngram": "ene.",
+        "chi2": 151.81595920452702
+      },
+      {
+        "ngram": "cene.",
+        "chi2": 150.42376458435777
+      },
+      {
+        "ngram": "eir",
+        "chi2": 85.62348560368962
+      },
+      {
+        "ngram": "hart",
+        "chi2": 85.39663877789219
+      },
+      {
+        "ngram": "heir",
+        "chi2": 83.75410969227853
+      },
+      {
+        "ngram": "thei",
+        "chi2": 78.99055010316391
+      },
+      {
+        "ngram": "their",
+        "chi2": 78.99055010316391
+      },
+      {
+        "ngram": "hei",
+        "chi2": 74.56494203264099
+      }
+    ],
+    "Change to homophone": [
+      {
+        "ngram": "rite ",
+        "chi2": 489.1748237788631
+      },
+      {
+        "ngram": "writ",
+        "chi2": 451.1219903533739
+      },
+      {
+        "ngram": "write",
+        "chi2": 451.1219903533739
+      },
+      {
+        "ngram": " wr",
+        "chi2": 446.8560448782174
+      },
+      {
+        "ngram": "wri",
+        "chi2": 446.8560448782174
+      },
+      {
+        "ngram": "rit",
+        "chi2": 397.9795628797475
+      },
+      {
+        "ngram": "ite ",
+        "chi2": 387.17326308988584
+      },
+      {
+        "ngram": "know ",
+        "chi2": 326.2727203844524
+      }
+    ],
+    "False negation": [
+      {
+        "ngram": " no ",
+        "chi2": 576.8074614507149
+      },
+      {
+        "ngram": "o ",
+        "chi2": 254.901399674614
+      },
+      {
+        "ngram": " n",
+        "chi2": 196.74932202502652
+      },
+      {
+        "ngram": "seen.",
+        "chi2": 136.69588112519315
+      },
+      {
+        "ngram": "een. ",
+        "chi2": 135.6528107704517
+      },
+      {
+        "ngram": "en. ",
+        "chi2": 121.63956339574209
+      },
+      {
+        "ngram": "sion",
+        "chi2": 56.96376556551964
+      },
+      {
+        "ngram": "sio",
+        "chi2": 56.82706113105995
+      }
+    ],
+    "Change measurement": [
+      {
+        "ngram": " mm",
+        "chi2": 762.5666124616237
+      },
+      {
+        "ngram": "arina",
+        "chi2": 697.896370582692
+      },
+      {
+        "ngram": "carin",
+        "chi2": 697.1984070763816
+      },
+      {
+        "ngram": "rina",
+        "chi2": 696.6609115181906
+      },
+      {
+        "ngram": " cari",
+        "chi2": 695.8245198278458
+      },
+      {
+        "ngram": "arin",
+        "chi2": 683.2331994028898
+      },
+      {
+        "ngram": " abo",
+        "chi2": 595.969630889126
+      },
+      {
+        "ngram": "ove ",
+        "chi2": 594.6542408854783
+      }
+    ]
+  },
+  "n_error_types_present": 11
+}

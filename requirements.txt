@@ -1,0 +1,17 @@
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+lightgbm
+optuna
+tokenizers          # BPE training (View B)
+statsmodels         # McNemar
+scikit-posthocs     # Nemenyi
+shap                # TreeSHAP
+rapidfuzz           # Levenshtein distances for EDA
+psutil
+joblib
+pyyaml
+matplotlib
+pytest

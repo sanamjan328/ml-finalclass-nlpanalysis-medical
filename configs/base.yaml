@@ -1,0 +1,85 @@
+# Paths, columns, seeds, and the leakage rules every script reads.
+# ReXErr-v1 lives in rexerr-v1-dataset/ and is never committed.
+
+project:
+  name: rexerr-classical
+  author: Kuerban Sainaimujiang
+
+runtime:
+  seed: 6601
+  n_seeds: 20
+  # Laptop default. Paper runs may raise this; every script logs the value it used.
+  n_jobs: 4
+  # true: small seed count and bootstrap size, for a full pass on a laptop CPU.
+  # false: 20 seeds and 2,000 bootstrap resamples.
+  fast: true
+
+paths:
+  dataset_root: rexerr-v1-dataset
+  sentence_dir: rexerr-v1-dataset/ReXErr-sentence-level
+  report_dir: rexerr-v1-dataset/ReXErr-report-level
+  clinician_review: rexerr-v1-dataset/clinician-review.csv
+  interim_dir: data/interim
+  processed_dir: data/processed
+  results_dir: results
+  reports_dir: reports
+  figures_dir: reports/figures
+
+files:
+  sentence:
+    train: ReXErr-sentence-level_train.csv
+    validation: ReXErr-sentence-level_val.csv
+    test: ReXErr-sentence-level_test.csv
+  report:
+    train: ReXErr-report-level_train.csv
+    validation: ReXErr-report-level_val.csv
+    test: ReXErr-report-level_test.csv
+
+# Names in the sentence-level CSVs. error_present arrives as 0.0 / 1.0 / 2.0.
+columns:
+  dicom_id: dicom_id
+  study_id: study_id
+  subject_id: subject_id
+  original_sentence: original_sentence
+  error_sentence: error_sentence
+  error_present: error_present
+  error_type: error_type
+  # Detector text is the sentence from the error-injected report.
+  text: error_sentence
+  group: subject_id
+
+labels:
+  unchanged: 0
+  erroneous: 1
+  neutral: 2
+  names:
+    0: Unchanged
+    1: Erroneous
+    2: Neutral
+  # Blank error sentence with this label is an omission, not a training example.
+  omission_label: 1
+  not_applicable_type: "Not applicable"
+
+# Eleven types are present in this release. Add contradictions is described
+# in the dataset paper and does not appear in these files.
+error_types:
+  - "False prediction"
+  - "Add typo"
+  - "Add medical device"
+  - "Change location"
+  - "False negation"
+  - "Change severity"
+  - "Change position of device"
+  - "Change name of device"
+  - "Add repetition"
+  - "Change to homophone"
+  - "Change measurement"
+
+cv:
+  splitter: StratifiedGroupKFold
+  n_splits: 5
+  shuffle: true
+
+tasks:
+  detection: error_present
+  error_type: error_type
